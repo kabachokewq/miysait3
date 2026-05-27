@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Головна — Flexbox & Navigation</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; display: flex; flex-direction: column; min-height: 100vh; background: #0f172a; color: #f8fafc; }
+        header, footer { background: #1e293b; color: #fff; text-align: center; padding: 15px; border-bottom: 1px solid #334155; }
+        footer { border-bottom: none; border-top: 1px solid #334155; color: #64748b; }
+        ul { margin: 0; padding: 0; }
+        ul li { list-style: none; }
+        nav { background-color: #1e293b; border-bottom: 2px solid #3b82f6; min-height: 54px; }
+        nav li { float: left; width: 120px; }
+        nav a { display: block; line-height: 54px; color: #94a3b8; font-weight: bold; text-align: center; text-decoration: none; }
+        nav li a:hover { color: white; background-color: #3a4f70; }
+        nav::after { content: ""; display: table; clear: both; }
+        main { display: flex; flex: 1; gap: 20px; padding: 20px; }
+        .card { flex: 1; background: #1e293b; border: 2px solid #334155; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: .3s; }
+        .card:hover { transform: translateY(-5px); border-color: #3b82f6; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        h2 { color: #3b82f6; margin: 10px 0; }
+        p { color: #94a3b8; line-height: 1.5; }
+        
+        @media (max-width: 768px) { main { flex-direction: column; } nav li { width: 25%; } }
+        @media (max-width: 480px) { nav li { width: 100%; } }
+
+        .feedback-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            max-width: 450px;
+            width: 100%;
+            margin: 20px auto; 
+            box-sizing: border-box;
+        }
+        .feedback-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .feedback-container label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+        .feedback-container input, 
+        .feedback-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .feedback-container textarea {
+            height: 100px;
+            resize: none; 
+        }
+        .feedback-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .feedback-container button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Про нас</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="about.html">Про нас</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="feedback-container">
+            <h2>Зворотний зв'язок</h2>
+            
+            <form>
+                <label for="name">Ім'я:</label>
+                <input type="text" id="name" placeholder="Ваше ім'я" required>
+
+                <label for="email">Електронна пошта:</label>
+                <input type="email" id="email" placeholder="example@mail.com" required>
+
+                <label for="message">Повідомлення:</label>
+                <textarea id="message" placeholder="Введіть ваше повідомлення тут..." required></textarea>
+
+                <button type="submit">Відправити</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ліцей Львівський</p>
+    </footer>
+</body>
+</html>
